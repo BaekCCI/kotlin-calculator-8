@@ -1,5 +1,13 @@
 package calculator
 
 fun main() {
-    // TODO: 프로그램 구현
+    val validator = Validator()
+
+    InputView.displayInputGuide()
+    val input = InputView.getString()
+
+    if (validator.isNullOrBlank(input)) {
+        OutputView.displayResult(0f)
+        return
+    }
 }
