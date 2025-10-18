@@ -1,5 +1,7 @@
 package calculator
 
+import java.math.BigDecimal
+
 fun main() {
     val validator = Validator()
 
@@ -9,13 +11,13 @@ fun main() {
     val input = InputView.getString()
 
     if (validator.isNullOrBlank(input)) {
-        OutputView.displayResult(0f)
+        OutputView.displayResult(BigDecimal.ZERO)
         return
     }
     val parseResult = parser.parse(input)
 
     if (parseResult.numbers.isEmpty()) {
-        OutputView.displayResult(0f)
+        OutputView.displayResult(BigDecimal.ZERO)
         return
     }
 }

@@ -1,5 +1,7 @@
 package calculator
 
+import java.math.BigDecimal
+
 class Parser(val validator: Validator) {
 
     fun parse(input: String): ParseResult {
@@ -44,13 +46,13 @@ class Parser(val validator: Validator) {
         return delimiters
     }
 
-    fun getNumbers(body: String, delimiters: Set<Char>): List<Float> {
+    fun getNumbers(body: String, delimiters: Set<Char>): List<BigDecimal> {
         if (validator.isNullOrBlank(body)) return emptyList()
 
         val regex = delimiters.joinToString("|") { Regex.escape(it.toString()) }.toRegex()
         val parsedBody = body.split(regex)
 
         validator.validateParsedBody(parsedBody)
-        return parsedBody.map { it.toFloat() }
+        return parsedBody.map { it.toBigDecimal() }
     }
 }

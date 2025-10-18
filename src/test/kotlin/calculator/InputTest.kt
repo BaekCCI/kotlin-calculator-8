@@ -113,7 +113,7 @@ class InputTest : NsTest() {
         val delimiters = givenDelimiters.toSet()
         val numbers = parser.getNumbers(givenBody, delimiters)
 
-        val expectedNumbers = expected.split(",").map { it.toFloat() }
+        val expectedNumbers = expected.split(",").map { it.toBigDecimal() }
 
         assertThat(numbers)
             .describedAs("구분자: \"$givenDelimiters\", 본문: \"$givenBody\"")
@@ -151,12 +151,12 @@ class InputTest : NsTest() {
     @CsvSource(value = ["1,2,3 | 6", "0.1,2.3 | 2.4"], delimiter = '|')
     fun `덧셈 계산 테스트`(givenNum: String, expected: String) {
         val calculator = Calculator()
-        val numbers = givenNum.split(",").map { it.toFloat() }
+        val numbers = givenNum.split(",").map { it.toBigDecimal() }
 
         val result = calculator.add(numbers)
         assertThat(result)
             .describedAs("숫자: $numbers")
-            .isEqualTo(expected.toFloat())
+            .isEqualTo(expected.toBigDecimal())
     }
 
     override fun runMain() {

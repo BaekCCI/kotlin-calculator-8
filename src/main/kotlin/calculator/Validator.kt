@@ -1,5 +1,7 @@
 package calculator
 
+import java.math.BigDecimal
+
 class Validator() {
 
     fun isNullOrBlank(input: String): Boolean {
@@ -18,8 +20,8 @@ class Validator() {
     }
 
     fun validateParsedBody(parsedBody: List<String>) {
-        val formattedBody = parsedBody.map { it.toFloatOrNull() }
+        val formattedBody = parsedBody.map { it.toBigDecimalOrNull() }
         require(formattedBody.all { it != null })
-        require(formattedBody.all { it!! > 0 })
+        require(formattedBody.all { it!! > BigDecimal.ZERO })
     }
 }

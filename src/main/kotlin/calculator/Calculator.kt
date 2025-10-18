@@ -3,8 +3,8 @@ package calculator
 import java.math.BigDecimal
 
 class Calculator() {
-    fun add(numbers: List<Float>): Float {
+    fun add(numbers: List<BigDecimal>): BigDecimal {
 
-        return numbers.sum()
+        return numbers.sumOf { it }
     }
 }
