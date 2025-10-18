@@ -31,8 +31,11 @@ class InputTest : NsTest() {
         커스텀 구분자 선언부 및 본문 분리
      */
 
-    @ParameterizedTest(name = "입력: \"{0}\" -> 구분자: {1}")
-    @CsvSource(value = ["1,2:3 | '' | 1,2:3", "//;\\n1;2;3 | ; | 1;2;3", "//!@*\\n1*2*3 | !@* | 1*2*3"], delimiter = '|')
+    @ParameterizedTest(name = "입력: \"{0}\" -> 선언부: {1}, 본문: {2}")
+    @CsvSource(
+        value = ["1,2:3 | '' | 1,2:3", "//;\\n1;2;3 | ; | 1;2;3", "//!@*\\n1*2*3 | !@* | 1*2*3"],
+        delimiter = '|'
+    )
     fun `선언부 및 본문 분리 테스트`(given: String, expectedDeclaration: String, expectedBody: String) {
 
         val parser = Parser(Validator())
@@ -69,9 +72,12 @@ class InputTest : NsTest() {
         }
     }
 
+    /*
+     추출 테스트
+     */
 
-    @ParameterizedTest(name = "입력: \"{0}\" -> 구분자: {1}")
-    @CsvSource(value = ["'' | ,:","!@* | ,:!@*" ], delimiter = '|')
+    @ParameterizedTest(name = "선언부: \"{0}\" -> 구분자: {1}")
+    @CsvSource(value = ["'' | ,:", "!@* | ,:!@*"], delimiter = '|')
     fun `커스텀 구분자 추출 테스트`(given: String, expected: String) {
         val parser = Parser(Validator())
         val delimiters = parser.defineDelimiters(given)
@@ -79,6 +85,53 @@ class InputTest : NsTest() {
 
         assertThat(delimiters).describedAs("입력: \"$given\"")
             .containsExactlyInAnyOrderElementsOf(expectedSet)
+    }
+
+    @ParameterizedTest(name = "본문: \"{0}\" -> 숫자: {1}")
+    @CsvSource(
+        value = [
+            "1,2:3 | ,: | 1,2,3",
+            "1!2,3:4 | ,:! | 1,2,3,4",
+            "1*2*3!4@5 | ,:*!@ | 1,2,3,4,5",
+            "01,002,003 | ,: | 1,2,3",
+            "0.1,0.5 | ,: | 0.1,0.5",
+            "1.1.2.5 | ,:. | 1,1,2,5"
+        ], delimiter = '|'
+    )
+    fun `숫자 추출 테스트`(givenBody: String, givenDelimiters: String, expected: String) {
+        val parser = Parser(Validator())
+        val delimiters = givenDelimiters.toSet()
+        val numbers = parser.getNumbers(givenBody, delimiters)
+
+        val expectedNumbers = expected.split(",").map { it.toFloat() }
+
+        assertThat(numbers)
+            .describedAs("구분자: \"$givenDelimiters\", 본문: \"$givenBody\"")
+            .containsExactlyInAnyOrderElementsOf(expectedNumbers)
+    }
+
+    @ParameterizedTest(name = "본문: \"{0}\" -> IllegalArgumentException")
+    @ValueSource(strings = ["1,-1,3", "0,1,2", "1,@,3"])
+    fun `구분자로 분리한 값이 양수가 아니면 에러`(given: String) {
+
+        val parser = Parser(Validator())
+        val delimiters = setOf(',', ':')
+
+        assertThrows<IllegalArgumentException> {
+            parser.getNumbers(given, delimiters)
+        }
+
+    }
+
+    @ParameterizedTest(name = "본문: \"{0}\" -> IllegalArgumentException")
+    @ValueSource(strings = ["1,,3", ",1,2", "1,@,", ",,,"])
+    fun `숫자와 구분자의 배치 순서가 올바르지 않은 경우`(given: String) {
+        val parser = Parser(Validator())
+        val delimiters = setOf(',', ':')
+
+        assertThrows<IllegalArgumentException> {
+            parser.getNumbers(given, delimiters)
+        }
     }
 
     override fun runMain() {
