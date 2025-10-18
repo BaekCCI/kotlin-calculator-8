@@ -44,4 +44,13 @@ class Parser(val validator: Validator) {
 
         return delimiters
     }
+
+    fun getNumbers(body: String, delimiters: Set<Char>): List<Float> {
+
+        val regex = delimiters.joinToString("|") { Regex.escape(it.toString()) }.toRegex()
+        val parsedBody = body.split(regex)
+
+        validator.validateParsedBody(parsedBody)
+        return parsedBody.map { it.toFloat() }
+    }
 }

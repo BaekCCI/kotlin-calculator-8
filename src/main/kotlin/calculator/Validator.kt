@@ -8,12 +8,18 @@ class Validator() {
 
     fun validateCustomDelimiterFormat(input: String) {
 
-        if(input.startsWith("//")){
+        if (input.startsWith("//")) {
             require(input.contains("\\n"))
         }
     }
 
-    fun validateCustomDelimiter(delimiter: String){
+    fun validateCustomDelimiter(delimiter: String) {
         require(delimiter.isNotBlank())
+    }
+
+    fun validateParsedBody(parsedBody: List<String>) {
+        val formattedBody = parsedBody.map { it.toFloatOrNull() }
+        require(formattedBody.all { it != null })
+        require(formattedBody.all { it!! > 0 })
     }
 }
