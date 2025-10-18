@@ -4,7 +4,11 @@ class Parser(val validator: Validator) {
 
     fun parse(input: String): ParseResult {
 
-        val delimiters = defineDelimiters(input)
+
+        val (declaration, body) = splitDeclarationAndBody(input)
+
+
+        val delimiters = defineDelimiters(declaration)
 
         return ParseResult(
             delimiters = delimiters,
@@ -12,20 +16,29 @@ class Parser(val validator: Validator) {
         )
     }
 
-
-    fun defineDelimiters(input: String): Set<Char> {
-        val delimiters = mutableSetOf(',', ':')
+    fun splitDeclarationAndBody(input: String): Pair<String, String> {
 
         validator.validateCustomDelimiterFormat(input)
 
-        if (!input.startsWith("//")) return delimiters
+        if (!input.startsWith("//")) return Pair("", input)
 
         val endIdx = input.indexOf("\\n")
         val customDelimiters = input.substring(2, endIdx)
 
         validator.validateCustomDelimiter(customDelimiters)
 
-        customDelimiters.forEach { ch ->
+        return Pair(customDelimiters, input.substring(endIdx + 2))
+
+    }
+
+    fun defineDelimiters(declaration: String): Set<Char> {
+        val delimiters = mutableSetOf(',', ':')
+
+        if (declaration.isBlank()) return delimiters
+
+        val cleanedDeclaration = declaration.replace(" ", "")
+
+        cleanedDeclaration.forEach { ch ->
             delimiters.add(ch)
         }
 
