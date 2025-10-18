@@ -27,6 +27,16 @@ class InputTest : NsTest() {
         }
     }
 
+    @ParameterizedTest(name = "입력: \"{0}\" -> 출력: \"결과 : 0\"")
+    @ValueSource(strings = ["//!\\n", "//!\\n   "])
+    fun `커스텀구분자 선언 후 본문이 없으면 조기 종료 테스트`(given: String) {
+        assertSimpleTest {
+            run(given)
+            assertThat(output()).describedAs("입력: \"$given\"")
+                .contains("결과 : 0")
+        }
+    }
+
     /*
         커스텀 구분자 선언부 및 본문 분리
      */
