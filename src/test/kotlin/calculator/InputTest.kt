@@ -144,6 +144,21 @@ class InputTest : NsTest() {
         }
     }
 
+    /*
+        계산 테스트
+     */
+    @ParameterizedTest(name = "숫자: \"{0}\" -> 계산 결과: \"{1}\"  ")
+    @CsvSource(value = ["1,2,3 | 6", "0.1,2.3 | 2.4"], delimiter = '|')
+    fun `덧셈 계산 테스트`(givenNum: String, expected: String) {
+        val calculator = Calculator()
+        val numbers = givenNum.split(",").map { it.toFloat() }
+
+        val result = calculator.add(numbers)
+        assertThat(result)
+            .describedAs("숫자: $numbers")
+            .isEqualTo(expected.toFloat())
+    }
+
     override fun runMain() {
         main()
     }
