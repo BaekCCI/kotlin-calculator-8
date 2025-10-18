@@ -13,9 +13,9 @@ import org.junit.jupiter.params.provider.EmptySource
 import org.junit.jupiter.params.provider.NullAndEmptySource
 import org.junit.jupiter.params.provider.NullSource
 import org.junit.jupiter.params.provider.ValueSource
+import java.math.BigDecimal
 
 class InputTest : NsTest() {
-
 
     @ParameterizedTest(name = "입력: \"{0}\" -> 출력: \"결과 : 0\"")
     @ValueSource(strings = ["\n", " ", "    "])
@@ -158,6 +158,21 @@ class InputTest : NsTest() {
             .describedAs("숫자: $numbers")
             .isEqualTo(expected.toBigDecimal())
     }
+
+    /*
+        정수 출력 테스트
+     */
+
+    @Test
+    fun `결과가 정수면 정수 형태로 출력`() {
+        val result = BigDecimal("3.0")
+
+        assertSimpleTest {
+            OutputView.displayResult(result)
+            assertThat(output()).isEqualTo("결과 : 3")
+        }
+    }
+
 
     override fun runMain() {
         main()
