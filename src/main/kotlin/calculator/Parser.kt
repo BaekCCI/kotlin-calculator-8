@@ -4,15 +4,14 @@ class Parser(val validator: Validator) {
 
     fun parse(input: String): ParseResult {
 
-
         val (declaration, body) = splitDeclarationAndBody(input)
 
-
         val delimiters = defineDelimiters(declaration)
+        val numbers = getNumbers(body, delimiters)
 
         return ParseResult(
             delimiters = delimiters,
-            numbers = emptyList()
+            numbers = numbers
         )
     }
 
@@ -46,6 +45,7 @@ class Parser(val validator: Validator) {
     }
 
     fun getNumbers(body: String, delimiters: Set<Char>): List<Float> {
+        if (validator.isNullOrBlank(body)) return emptyList()
 
         val regex = delimiters.joinToString("|") { Regex.escape(it.toString()) }.toRegex()
         val parsedBody = body.split(regex)
