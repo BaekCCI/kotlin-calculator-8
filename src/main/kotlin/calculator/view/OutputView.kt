@@ -9,12 +9,9 @@ object OutputView {
     }
 
     private fun formatResult(result: BigDecimal): String {
+        //불필요한 0 제거
         val cleanedResult = result.stripTrailingZeros()
 
-        return if (cleanedResult.scale() <= 0) {
-            cleanedResult.toBigInteger().toString()
-        } else {
-            cleanedResult.toString()
-        }
+        return cleanedResult.toPlainString()
     }
 }
