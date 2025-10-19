@@ -1,5 +1,9 @@
 package calculator
 
+import calculator.model.Calculator
+import calculator.model.Parser
+import calculator.validator.Validator
+import calculator.view.OutputView
 import camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest
 import camp.nextstep.edu.missionutils.test.NsTest
 import org.assertj.core.api.Assertions.assertThat
@@ -10,7 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.params.provider.ValueSource
 import java.math.BigDecimal
 
-class InputTest : NsTest() {
+class CalculatorTest : NsTest() {
 
     @ParameterizedTest(name = "입력: \"{0}\" -> 출력: \"결과 : 0\"")
     @ValueSource(strings = ["\n", " ", "    "])

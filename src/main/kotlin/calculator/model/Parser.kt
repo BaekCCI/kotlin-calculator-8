@@ -1,5 +1,6 @@
-package calculator
+package calculator.model
 
+import calculator.validator.Validator
 import java.math.BigDecimal
 
 class Parser(val validator: Validator) {
