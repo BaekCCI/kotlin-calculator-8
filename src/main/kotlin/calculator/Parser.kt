@@ -4,17 +4,14 @@ import java.math.BigDecimal
 
 class Parser(val validator: Validator) {
 
-    fun parse(input: String): ParseResult {
+    fun getNumbers(input: String): List<BigDecimal> {
 
         val (declaration, body) = splitDeclarationAndBody(input)
 
         val delimiters = defineDelimiters(declaration)
-        val numbers = getNumbers(body, delimiters)
+        val numbers = parseBody(body, delimiters)
 
-        return ParseResult(
-            delimiters = delimiters,
-            numbers = numbers
-        )
+        return numbers
     }
 
     fun splitDeclarationAndBody(input: String): Pair<String, String> {
@@ -46,7 +43,7 @@ class Parser(val validator: Validator) {
         return delimiters
     }
 
-    fun getNumbers(body: String, delimiters: Set<Char>): List<BigDecimal> {
+    fun parseBody(body: String, delimiters: Set<Char>): List<BigDecimal> {
         if (validator.isNullOrBlank(body)) return emptyList()
 
         val regex = delimiters.joinToString("|") { Regex.escape(it.toString()) }.toRegex()

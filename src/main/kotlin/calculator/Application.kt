@@ -4,8 +4,8 @@ import java.math.BigDecimal
 
 fun main() {
     val validator = Validator()
-
     val parser = Parser(validator)
+    val calculator = Calculator()
 
     InputView.displayInputGuide()
     val input = InputView.getString()
@@ -14,10 +14,12 @@ fun main() {
         OutputView.displayResult(BigDecimal.ZERO)
         return
     }
-    val parseResult = parser.parse(input)
+    val numbers = parser.getNumbers(input)
 
-    if (parseResult.numbers.isEmpty()) {
+    if (numbers.isEmpty()) {
         OutputView.displayResult(BigDecimal.ZERO)
         return
     }
+    val result = calculator.add(numbers)
+    OutputView.displayResult(result)
 }

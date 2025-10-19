@@ -3,15 +3,10 @@ package calculator
 import camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest
 import camp.nextstep.edu.missionutils.test.NsTest
 import org.assertj.core.api.Assertions.assertThat
-import org.assertj.core.api.BDDAssumptions.given
-import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
-import org.junit.jupiter.params.provider.EmptySource
-import org.junit.jupiter.params.provider.NullAndEmptySource
-import org.junit.jupiter.params.provider.NullSource
 import org.junit.jupiter.params.provider.ValueSource
 import java.math.BigDecimal
 
@@ -111,7 +106,7 @@ class InputTest : NsTest() {
     fun `숫자 추출 테스트`(givenBody: String, givenDelimiters: String, expected: String) {
         val parser = Parser(Validator())
         val delimiters = givenDelimiters.toSet()
-        val numbers = parser.getNumbers(givenBody, delimiters)
+        val numbers = parser.parseBody(givenBody, delimiters)
 
         val expectedNumbers = expected.split(",").map { it.toBigDecimal() }
 
@@ -128,19 +123,19 @@ class InputTest : NsTest() {
         val delimiters = setOf(',', ':')
 
         assertThrows<IllegalArgumentException> {
-            parser.getNumbers(given, delimiters)
+            parser.parseBody(given, delimiters)
         }
 
     }
 
     @ParameterizedTest(name = "본문: \"{0}\" -> IllegalArgumentException")
-    @ValueSource(strings = ["1,,3", ",1,2", "1,@,", ",,,"])
+    @ValueSource(strings = ["1,,3", ",1,2", "1,2,", ",,,"])
     fun `숫자와 구분자의 배치 순서가 올바르지 않은 경우`(given: String) {
         val parser = Parser(Validator())
         val delimiters = setOf(',', ':')
 
         assertThrows<IllegalArgumentException> {
-            parser.getNumbers(given, delimiters)
+            parser.parseBody(given, delimiters)
         }
     }
 
